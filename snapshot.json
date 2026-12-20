@@ -1,0 +1,2320 @@
+{
+ "H00": {
+  "segment_id": "H00",
+  "name": "Arterial H00 (demo)",
+  "road_class": "arterial",
+  "length_m": 90.4,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:02:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.21,
+   "roughness_score": 0.185,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 2.8,
+    "surface_damage_index": 2.8,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 13.9,
+    "surface_damage_index": 13.9,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 12.9,
+    "surface_damage_index": 12.9,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 12.9,
+    "surface_damage_index": 12.9,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H00/pothole/S2-H00-1/17m",
+    "segment_id": "H00",
+    "type": "pothole",
+    "pos_m": 17.2,
+    "severity": 1,
+    "status": "unconfirmed",
+    "confidence": 0.47,
+    "n_observations": 1,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-19T12:02:00+05:30",
+    "last_seen": "2026-12-19T12:02:00+05:30",
+    "image_refs": [
+     "crops/S2-H00-1_1.jpg"
+    ]
+   },
+   {
+    "hazard_id": "H00/pothole/S1-H00-2/46m",
+    "segment_id": "H00",
+    "type": "pothole",
+    "pos_m": 46.1,
+    "severity": 3,
+    "status": "resolved",
+    "confidence": 0.99,
+    "n_observations": 2,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 4,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T09:15:00+05:30",
+    "last_seen": "2026-12-12T10:21:00+05:30",
+    "image_refs": [
+     "crops/S1-H00-1_1.jpg",
+     "crops/S1-H00-2_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.81,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.93,
+   "video_quality": 0.93,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 18.9,
+  "reaudit": {
+   "score": 0.7,
+   "reasons": [
+    "1 unconfirmed hazard(s) need a second look"
+   ],
+   "unconfirmed_hazards": 1,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H01": {
+  "segment_id": "H01",
+  "name": "Arterial H01 (demo)",
+  "road_class": "arterial",
+  "length_m": 90.4,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:49:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.62,
+   "roughness_score": 0.0,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 0.0,
+    "surface_damage_index": 0.0,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 0.0,
+    "surface_damage_index": 0.0,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 0.0,
+    "surface_damage_index": 0.0,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 0.0,
+    "surface_damage_index": 0.0,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.77,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.94,
+   "video_quality": 0.88,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 0.0,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H02": {
+  "segment_id": "H02",
+  "name": "Arterial H02 (demo)",
+  "road_class": "arterial",
+  "length_m": 90.4,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T11:25:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.66,
+   "roughness_score": 0.0,
+   "pothole_load": 1.11,
+   "crack_cover": 0.046
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 4,
+    "damage_index": 19.8,
+    "surface_damage_index": 19.8,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 3,
+    "damage_index": 30.2,
+    "surface_damage_index": 30.2,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 3,
+    "damage_index": 31.2,
+    "surface_damage_index": 31.2,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "car": {
+    "stars": 4,
+    "damage_index": 15.1,
+    "surface_damage_index": 15.1,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   }
+  },
+  "condition": "Medium",
+  "general_stars": 3,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H02/pothole/S1-H02-2/39m",
+    "segment_id": "H02",
+    "type": "pothole",
+    "pos_m": 38.4,
+    "severity": 1,
+    "status": "active",
+    "confidence": 0.99,
+    "n_observations": 3,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T11:12:00+05:30",
+    "last_seen": "2026-12-19T10:19:00+05:30",
+    "image_refs": [
+     "crops/S2-H02-2_1.jpg",
+     "crops/S1-H02-2_1.jpg",
+     "crops/S1-H02-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.82,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.95,
+   "video_quality": 0.93,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 42.6,
+  "reaudit": {
+   "score": 0.6,
+   "reasons": [
+    "1 unexplained bump(s) in latest pass"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 1
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H10": {
+  "segment_id": "H10",
+  "name": "Local H10 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:06:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 3,
+  "rejected": [],
+  "components": {
+   "roughness_index": 2.67,
+   "roughness_score": 0.85,
+   "pothole_load": 0.0,
+   "crack_cover": 0.207
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 30.8,
+    "surface_damage_index": 30.8,
+    "reasons": [
+     "surface very rough (roughness 2.7; poor above 3.0)",
+     "cracking over about 21% of length (weighted)"
+    ]
+   },
+   "cyclist": {
+    "stars": 1,
+    "damage_index": 72.5,
+    "surface_damage_index": 72.5,
+    "reasons": [
+     "surface very rough (roughness 2.7; poor above 3.0)",
+     "cracking over about 21% of length (weighted)"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 67.9,
+    "surface_damage_index": 67.9,
+    "reasons": [
+     "surface very rough (roughness 2.7; poor above 3.0)",
+     "cracking over about 21% of length (weighted)"
+    ]
+   },
+   "car": {
+    "stars": 2,
+    "damage_index": 67.9,
+    "surface_damage_index": 67.9,
+    "reasons": [
+     "surface very rough (roughness 2.7; poor above 3.0)",
+     "cracking over about 21% of length (weighted)"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "restricted",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "surface too damaged for fast, smooth passage",
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.68,
+  "confidence_factors": {
+   "passes": 0.88,
+   "coverage": 0.95,
+   "video_quality": 0.81,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "immediate",
+   "reasons": [
+    "1 star(s) for cyclists, confirmed by 3 pass(es)"
+   ]
+  },
+  "priority_score": 60.7,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H11": {
+  "segment_id": "H11",
+  "name": "Local H11 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T09:13:00+05:30",
+  "days_since_survey": 0.6,
+  "n_valid_passes": 2,
+  "rejected": [
+   {
+    "traversal_id": "S2wet-H11-1",
+    "time": "2026-12-19T12:50:00+05:30",
+    "reason": "not dry"
+   }
+  ],
+  "components": {
+   "roughness_index": 1.2,
+   "roughness_score": 0.181,
+   "pothole_load": 0.0,
+   "crack_cover": 0.025
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 5.1,
+    "surface_damage_index": 5.1,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 4,
+    "damage_index": 16.1,
+    "surface_damage_index": 16.1,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 14.9,
+    "surface_damage_index": 14.9,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 14.9,
+    "surface_damage_index": 14.9,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.64,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.97,
+   "video_quality": 0.89,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 13.2,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H12": {
+  "segment_id": "H12",
+  "name": "Local H12 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:27:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.92,
+   "roughness_score": 0.056,
+   "pothole_load": 2.77,
+   "crack_cover": 0.045
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 37.5,
+    "surface_damage_index": 37.5,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 55.7,
+    "surface_damage_index": 55.7,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 58.0,
+    "surface_damage_index": 58.0,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "car": {
+    "stars": 3,
+    "damage_index": 30.3,
+    "surface_damage_index": 30.3,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H12/pothole/S1-H12-1/32m",
+    "segment_id": "H12",
+    "type": "pothole",
+    "pos_m": 32.5,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.96,
+    "n_observations": 2,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T09:21:00+05:30",
+    "last_seen": "2026-12-19T12:27:00+05:30",
+    "image_refs": [
+     "crops/S1-H12-1_1.jpg",
+     "crops/S2-H12-1_1.jpg"
+    ]
+   },
+   {
+    "hazard_id": "H12/pothole/S1-H12-1/81m",
+    "segment_id": "H12",
+    "type": "pothole",
+    "pos_m": 80.8,
+    "severity": 1,
+    "status": "unconfirmed",
+    "confidence": 0.48,
+    "n_observations": 1,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 1,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T09:21:00+05:30",
+    "last_seen": "2026-12-12T09:21:00+05:30",
+    "image_refs": [
+     "crops/S1-H12-1_3.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.59,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.95,
+   "video_quality": 0.83,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 46.3,
+  "reaudit": {
+   "score": 0.7,
+   "reasons": [
+    "1 unconfirmed hazard(s) need a second look"
+   ],
+   "unconfirmed_hazards": 1,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H20": {
+  "segment_id": "H20",
+  "name": "Collector H20 (demo)",
+  "road_class": "collector",
+  "length_m": 90.4,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:55:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 3,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.08,
+   "roughness_score": 0.125,
+   "pothole_load": 2.77,
+   "crack_cover": 0.013
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 36.1,
+    "surface_damage_index": 36.1,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 56.5,
+    "surface_damage_index": 56.5,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 58.8,
+    "surface_damage_index": 58.8,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   },
+   "car": {
+    "stars": 3,
+    "damage_index": 31.6,
+    "surface_damage_index": 31.6,
+    "reasons": [
+     "1 pothole in 90 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H20/pothole/S2-H20-1/30m",
+    "segment_id": "H20",
+    "type": "pothole",
+    "pos_m": 28.8,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.97,
+    "n_observations": 2,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-19T10:05:00+05:30",
+    "last_seen": "2026-12-19T10:55:00+05:30",
+    "image_refs": [
+     "crops/S2-H20-2_1.jpg",
+     "crops/S2-H20-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.75,
+  "confidence_factors": {
+   "passes": 0.88,
+   "coverage": 0.92,
+   "video_quality": 0.94,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 64.5,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H21": {
+  "segment_id": "H21",
+  "name": "Collector H21 (demo)",
+  "road_class": "collector",
+  "length_m": 90.4,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T11:27:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.03,
+   "roughness_score": 0.104,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 1.6,
+    "surface_damage_index": 1.6,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 7.8,
+    "surface_damage_index": 7.8,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 7.3,
+    "surface_damage_index": 7.3,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 7.3,
+    "surface_damage_index": 7.3,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.6,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.95,
+   "video_quality": 0.84,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 7.8,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H22": {
+  "segment_id": "H22",
+  "name": "Collector H22 (demo)",
+  "road_class": "collector",
+  "length_m": 90.4,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T09:55:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.85,
+   "roughness_score": 0.024,
+   "pothole_load": 0.0,
+   "crack_cover": 0.04
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 4.3,
+    "surface_damage_index": 4.3,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 6.4,
+    "surface_damage_index": 6.4,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 5.6,
+    "surface_damage_index": 5.6,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 5.6,
+    "surface_damage_index": 5.6,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.67,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.96,
+   "video_quality": 0.92,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 6.7,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H30": {
+  "segment_id": "H30",
+  "name": "Local H30 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:15:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.87,
+   "roughness_score": 0.033,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 0.5,
+    "surface_damage_index": 0.5,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 2.5,
+    "surface_damage_index": 2.5,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 2.3,
+    "surface_damage_index": 2.3,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 2.3,
+    "surface_damage_index": 2.3,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H30/pothole/S2-H30-1/37m",
+    "segment_id": "H30",
+    "type": "pothole",
+    "pos_m": 37.4,
+    "severity": 1,
+    "status": "unconfirmed",
+    "confidence": 0.59,
+    "n_observations": 1,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-19T12:15:00+05:30",
+    "last_seen": "2026-12-19T12:15:00+05:30",
+    "image_refs": [
+     "crops/S2-H30-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.63,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.96,
+   "video_quality": 0.88,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 2.0,
+  "reaudit": {
+   "score": 0.7,
+   "reasons": [
+    "1 unconfirmed hazard(s) need a second look"
+   ],
+   "unconfirmed_hazards": 1,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H31": {
+  "segment_id": "H31",
+  "name": "Local H31 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:03:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 3,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.31,
+   "roughness_score": 0.23,
+   "pothole_load": 0.0,
+   "crack_cover": 0.02
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 2,
+    "damage_index": 65.4,
+    "surface_damage_index": 5.4,
+    "reasons": [
+     "open manhole"
+    ]
+   },
+   "cyclist": {
+    "stars": 1,
+    "damage_index": 94.2,
+    "surface_damage_index": 19.2,
+    "reasons": [
+     "open manhole"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 1,
+    "damage_index": 92.8,
+    "surface_damage_index": 17.8,
+    "reasons": [
+     "open manhole"
+    ]
+   },
+   "car": {
+    "stars": 2,
+    "damage_index": 57.8,
+    "surface_damage_index": 17.8,
+    "reasons": [
+     "open manhole"
+    ]
+   }
+  },
+  "condition": "Good",
+  "general_stars": 4,
+  "ambulance": {
+   "access": "restricted",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "surface too damaged for fast, smooth passage",
+    "open manhole",
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "H31/open_manhole/S2-H31-2/50m",
+    "segment_id": "H31",
+    "type": "open_manhole",
+    "pos_m": 50.5,
+    "severity": 3,
+    "status": "active",
+    "confidence": 0.69,
+    "n_observations": 1,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 1,
+    "blocked_frac": null,
+    "first_seen": "2026-12-19T09:00:00+05:30",
+    "last_seen": "2026-12-19T09:00:00+05:30",
+    "image_refs": [
+     "crops/S2-H31-2_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.67,
+  "confidence_factors": {
+   "passes": 0.88,
+   "coverage": 0.94,
+   "video_quality": 0.82,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "immediate",
+   "reasons": [
+    "1 star(s) for cyclists, confirmed by 3 pass(es)"
+   ]
+  },
+  "priority_score": 78.9,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "H32": {
+  "segment_id": "H32",
+  "name": "Local H32 (demo)",
+  "road_class": "local",
+  "length_m": 90.4,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "unsurveyed",
+  "last_survey": null,
+  "days_since_survey": null,
+  "n_valid_passes": 0,
+  "rejected": [],
+  "components": null,
+  "ratings": null,
+  "condition": null,
+  "general_stars": null,
+  "ambulance": {
+   "access": "unknown",
+   "clear_width_m": null,
+   "certainty": "none",
+   "reasons": [
+    "no valid survey yet"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.0,
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 0.0,
+  "reaudit": {
+   "score": 1.0,
+   "reasons": [
+    "never surveyed"
+   ]
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V00": {
+  "segment_id": "V00",
+  "name": "Collector V00 (demo)",
+  "road_class": "collector",
+  "length_m": 89.0,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T09:57:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.09,
+   "roughness_score": 0.133,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 2.0,
+    "surface_damage_index": 2.0,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 10.0,
+    "surface_damage_index": 10.0,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 9.3,
+    "surface_damage_index": 9.3,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 9.3,
+    "surface_damage_index": 9.3,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.61,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.95,
+   "video_quality": 0.85,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 10.0,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V01": {
+  "segment_id": "V01",
+  "name": "Local V01 (demo)",
+  "road_class": "local",
+  "length_m": 89.0,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:20:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.47,
+   "roughness_score": 0.306,
+   "pothole_load": 2.81,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 37.4,
+    "surface_damage_index": 37.4,
+    "reasons": [
+     "surface rough (roughness 1.5; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 62.8,
+    "surface_damage_index": 62.8,
+    "reasons": [
+     "surface rough (roughness 1.5; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 64.4,
+    "surface_damage_index": 64.4,
+    "reasons": [
+     "surface rough (roughness 1.5; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "car": {
+    "stars": 3,
+    "damage_index": 40.5,
+    "surface_damage_index": 40.5,
+    "reasons": [
+     "surface rough (roughness 1.5; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V01/pothole/S1-V01-1/57m",
+    "segment_id": "V01",
+    "type": "pothole",
+    "pos_m": 57.6,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.97,
+    "n_observations": 2,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T12:44:00+05:30",
+    "last_seen": "2026-12-19T10:20:00+05:30",
+    "image_refs": [
+     "crops/S2-V01-1_1.jpg",
+     "crops/S1-V01-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.7,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.97,
+   "video_quality": 0.96,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 54.8,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V02": {
+  "segment_id": "V02",
+  "name": "Local V02 (demo)",
+  "road_class": "local",
+  "length_m": 89.0,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-12T10:17:00+05:30",
+  "days_since_survey": 7.5,
+  "n_valid_passes": 1,
+  "rejected": [
+   {
+    "traversal_id": "S2-V02-1",
+    "time": "2026-12-19T21:56:00+05:30",
+    "reason": "not daylight"
+   }
+  ],
+  "components": {
+   "roughness_index": 1.71,
+   "roughness_score": 0.412,
+   "pothole_load": 2.81,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 38.4,
+    "surface_damage_index": 38.4,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 66.6,
+    "surface_damage_index": 66.6,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 67.8,
+    "surface_damage_index": 67.8,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   },
+   "car": {
+    "stars": 3,
+    "damage_index": 46.1,
+    "surface_damage_index": 46.1,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "1 pothole in 89 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V02/pothole/S1-V02-1/18m",
+    "segment_id": "V02",
+    "type": "pothole",
+    "pos_m": 18.4,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.85,
+    "n_observations": 1,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T10:17:00+05:30",
+    "last_seen": "2026-12-12T10:17:00+05:30",
+    "image_refs": [
+     "crops/S1-V02-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.35,
+  "confidence_factors": {
+   "passes": 0.5,
+   "coverage": 0.92,
+   "video_quality": 0.96,
+   "sensor_agreement": 0.8,
+   "accelerometer_present": true,
+   "freshness": 0.99
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 45.7,
+  "reaudit": {
+   "score": 0.6,
+   "reasons": [
+    "1 unexplained bump(s) in latest pass",
+    "low confidence (0.35)"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 1
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V03": {
+  "segment_id": "V03",
+  "name": "Arterial V03 (demo)",
+  "road_class": "arterial",
+  "length_m": 89.0,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:16:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.15,
+   "roughness_score": 0.161,
+   "pothole_load": 0.0,
+   "crack_cover": 0.068
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 9.1,
+    "surface_damage_index": 9.1,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 4,
+    "damage_index": 19.1,
+    "surface_damage_index": 19.1,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 4,
+    "damage_index": 17.3,
+    "surface_damage_index": 17.3,
+    "reasons": []
+   },
+   "car": {
+    "stars": 4,
+    "damage_index": 17.3,
+    "surface_damage_index": 17.3,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 4,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.8,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.95,
+   "video_quality": 0.9,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 25.8,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V10": {
+  "segment_id": "V10",
+  "name": "Collector V10 (demo)",
+  "road_class": "collector",
+  "length_m": 89.0,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:56:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.16,
+   "roughness_score": 0.162,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 2.4,
+    "surface_damage_index": 2.4,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 12.1,
+    "surface_damage_index": 12.1,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 11.3,
+    "surface_damage_index": 11.3,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 11.3,
+    "surface_damage_index": 11.3,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.77,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.95,
+   "video_quality": 0.87,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 13.4,
+  "reaudit": {
+   "score": 0.6,
+   "reasons": [
+    "1 unexplained bump(s) in latest pass"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 1
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V11": {
+  "segment_id": "V11",
+  "name": "Alley V11 (demo)",
+  "road_class": "lane",
+  "length_m": 89.0,
+  "width_m": 3.0,
+  "width_source": "measured",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:19:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 3,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.71,
+   "roughness_score": 0.412,
+   "pothole_load": 0.0,
+   "crack_cover": 0.01
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 13.6,
+    "surface_damage_index": 7.1,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "obstruction blocking 65% of width"
+    ]
+   },
+   "cyclist": {
+    "stars": 3,
+    "damage_index": 41.5,
+    "surface_damage_index": 31.7,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "obstruction blocking 65% of width"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 3,
+    "damage_index": 42.6,
+    "surface_damage_index": 29.6,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "obstruction blocking 65% of width"
+    ]
+   },
+   "car": {
+    "stars": 2,
+    "damage_index": 55.6,
+    "surface_damage_index": 29.6,
+    "reasons": [
+     "surface rough (roughness 1.7; poor above 3.0)",
+     "obstruction blocking 65% of width"
+    ]
+   }
+  },
+  "condition": "Good",
+  "general_stars": 4,
+  "ambulance": {
+   "access": "blocked",
+   "clear_width_m": 1.0,
+   "certainty": "high",
+   "reasons": [
+    "clear width about 1.0 m, below 2.4 m",
+    "obstruction reduces usable width"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V11/obstruction/S2-V11-2/40m",
+    "segment_id": "V11",
+    "type": "obstruction",
+    "pos_m": 40.1,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.94,
+    "n_observations": 2,
+    "accel_corroborated": false,
+    "misses_since_last_seen": 0,
+    "blocked_frac": 0.65,
+    "first_seen": "2026-12-19T09:53:00+05:30",
+    "last_seen": "2026-12-19T10:19:00+05:30",
+    "image_refs": [
+     "crops/S2-V11-1_1.jpg",
+     "crops/S2-V11-2_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.72,
+  "confidence_factors": {
+   "passes": 0.88,
+   "coverage": 0.94,
+   "video_quality": 0.87,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "immediate",
+   "reasons": [
+    "ambulance access blocked"
+   ]
+  },
+  "priority_score": 55.1,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V12": {
+  "segment_id": "V12",
+  "name": "Local V12 (demo)",
+  "road_class": "local",
+  "length_m": 89.0,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:43:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.34,
+   "roughness_score": 0.247,
+   "pothole_load": 2.81,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 36.8,
+    "surface_damage_index": 36.8,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 60.6,
+    "surface_damage_index": 60.6,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 62.6,
+    "surface_damage_index": 62.6,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "car": {
+    "stars": 3,
+    "damage_index": 37.4,
+    "surface_damage_index": 37.4,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V12/pothole/S1-V12-1/26m",
+    "segment_id": "V12",
+    "type": "pothole",
+    "pos_m": 26.1,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.87,
+    "n_observations": 1,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T10:07:00+05:30",
+    "last_seen": "2026-12-12T10:07:00+05:30",
+    "image_refs": [
+     "crops/S1-V12-1_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.56,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.92,
+   "video_quality": 0.8,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 48.7,
+  "reaudit": {
+   "score": 0.6,
+   "reasons": [
+    "1 unexplained bump(s) in latest pass"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 1
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V13": {
+  "segment_id": "V13",
+  "name": "Arterial V13 (demo)",
+  "road_class": "arterial",
+  "length_m": 89.0,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:31:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.83,
+   "roughness_score": 0.016,
+   "pothole_load": 2.81,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 34.6,
+    "surface_damage_index": 34.6,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 52.3,
+    "surface_damage_index": 52.3,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 55.2,
+    "surface_damage_index": 55.2,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "car": {
+    "stars": 4,
+    "damage_index": 25.2,
+    "surface_damage_index": 25.2,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V13/pothole/S1-V13-1/37m",
+    "segment_id": "V13",
+    "type": "pothole",
+    "pos_m": 38.3,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.96,
+    "n_observations": 2,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T11:01:00+05:30",
+    "last_seen": "2026-12-12T12:45:00+05:30",
+    "image_refs": [
+     "crops/S1-V13-1_1.jpg",
+     "crops/S1-V13-2_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.82,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.97,
+   "video_quality": 0.9,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 75.2,
+  "reaudit": {
+   "score": 0.6,
+   "reasons": [
+    "1 unexplained bump(s) in latest pass"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 1
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V20": {
+  "segment_id": "V20",
+  "name": "Collector V20 (demo)",
+  "road_class": "collector",
+  "length_m": 89.0,
+  "width_m": 7.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:25:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.12,
+   "roughness_score": 0.143,
+   "pothole_load": 0.0,
+   "crack_cover": 0.03
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 5.1,
+    "surface_damage_index": 5.1,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 13.8,
+    "surface_damage_index": 13.8,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 12.7,
+    "surface_damage_index": 12.7,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 12.7,
+    "surface_damage_index": 12.7,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 7.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.62,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.94,
+   "video_quality": 0.88,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 13.9,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V21": {
+  "segment_id": "V21",
+  "name": "Unpaved lane V21 (demo)",
+  "road_class": "lane",
+  "length_m": 89.0,
+  "width_m": 3.0,
+  "width_source": "default",
+  "surface": "unpaved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:40:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 2,
+  "rejected": [],
+  "components": {
+   "roughness_index": 2.1,
+   "roughness_score": 0.033,
+   "pothole_load": 0.0,
+   "crack_cover": 0.023
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 2.8,
+    "surface_damage_index": 2.8,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 5.1,
+    "surface_damage_index": 5.1,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 4.6,
+    "surface_damage_index": 4.6,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 4.6,
+    "surface_damage_index": 4.6,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 3.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.58,
+  "confidence_factors": {
+   "passes": 0.75,
+   "coverage": 0.93,
+   "video_quality": 0.83,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 3.2,
+  "reaudit": {
+   "score": 0.01,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V22": {
+  "segment_id": "V22",
+  "name": "Local V22 (demo)",
+  "road_class": "local",
+  "length_m": 89.0,
+  "width_m": 5.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "not_recently_audited",
+  "last_survey": "2026-10-27T11:07:00+05:30",
+  "days_since_survey": 53.5,
+  "n_valid_passes": 1,
+  "rejected": [],
+  "components": {
+   "roughness_index": 1.01,
+   "roughness_score": 0.094,
+   "pothole_load": 0.0,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 5,
+    "damage_index": 1.4,
+    "surface_damage_index": 1.4,
+    "reasons": []
+   },
+   "cyclist": {
+    "stars": 5,
+    "damage_index": 7.1,
+    "surface_damage_index": 7.1,
+    "reasons": []
+   },
+   "two_wheeler": {
+    "stars": 5,
+    "damage_index": 6.6,
+    "surface_damage_index": 6.6,
+    "reasons": []
+   },
+   "car": {
+    "stars": 5,
+    "damage_index": 6.6,
+    "surface_damage_index": 6.6,
+    "reasons": []
+   }
+  },
+  "condition": "Good",
+  "general_stars": 5,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 5.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured",
+    "data older than 30 days"
+   ]
+  },
+  "hazards": [],
+  "confidence": 0.12,
+  "confidence_factors": {
+   "passes": 0.5,
+   "coverage": 0.96,
+   "video_quality": 0.81,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 0.3
+  },
+  "alert": {
+   "level": "none",
+   "reasons": []
+  },
+  "priority_score": 4.0,
+  "reaudit": {
+   "score": 0.8,
+   "reasons": [
+    "last valid pass 53 days ago",
+    "low confidence (0.12)"
+   ],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ },
+ "V23": {
+  "segment_id": "V23",
+  "name": "Arterial V23 (demo)",
+  "road_class": "arterial",
+  "length_m": 89.0,
+  "width_m": 10.0,
+  "width_source": "default",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T12:18:00+05:30",
+  "days_since_survey": 0.4,
+  "n_valid_passes": 4,
+  "rejected": [],
+  "components": {
+   "roughness_index": 0.7,
+   "roughness_score": 0.0,
+   "pothole_load": 2.81,
+   "crack_cover": 0.0
+  },
+  "ratings": {
+   "pedestrian": {
+    "stars": 3,
+    "damage_index": 34.4,
+    "surface_damage_index": 34.4,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "cyclist": {
+    "stars": 2,
+    "damage_index": 51.7,
+    "surface_damage_index": 51.7,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "two_wheeler": {
+    "stars": 2,
+    "damage_index": 54.7,
+    "surface_damage_index": 54.7,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   },
+   "car": {
+    "stars": 4,
+    "damage_index": 24.3,
+    "surface_damage_index": 24.3,
+    "reasons": [
+     "1 pothole in 89 m"
+    ]
+   }
+  },
+  "condition": "Poor",
+  "general_stars": 2,
+  "ambulance": {
+   "access": "accessible",
+   "clear_width_m": 10.0,
+   "certainty": "low",
+   "reasons": [
+    "width is a default for this road class, not measured"
+   ]
+  },
+  "hazards": [
+   {
+    "hazard_id": "V23/pothole/S1-V23-1/40m",
+    "segment_id": "V23",
+    "type": "pothole",
+    "pos_m": 39.5,
+    "severity": 2,
+    "status": "active",
+    "confidence": 0.99,
+    "n_observations": 3,
+    "accel_corroborated": true,
+    "misses_since_last_seen": 0,
+    "blocked_frac": null,
+    "first_seen": "2026-12-12T11:41:00+05:30",
+    "last_seen": "2026-12-19T12:18:00+05:30",
+    "image_refs": [
+     "crops/S1-V23-1_1.jpg",
+     "crops/S2-V23-2_1.jpg",
+     "crops/S1-V23-2_1.jpg"
+    ]
+   }
+  ],
+  "confidence": 0.78,
+  "confidence_factors": {
+   "passes": 0.94,
+   "coverage": 0.97,
+   "video_quality": 0.86,
+   "sensor_agreement": 1.0,
+   "accelerometer_present": true,
+   "freshness": 1.0
+  },
+  "alert": {
+   "level": "weekly",
+   "reasons": [
+    "damage worth scheduling for repair"
+   ]
+  },
+  "priority_score": 73.0,
+  "reaudit": {
+   "score": 0.0,
+   "reasons": [],
+   "unconfirmed_hazards": 0,
+   "pending_repair_checks": 0,
+   "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+ }
+}

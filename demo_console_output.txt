@@ -1,0 +1,54 @@
+SIMULATED DATA | seed 7 | 24 segments | 64 robot passes
+
+=== Changes between survey 1 (2026-12-12) and survey 2 (2026-12-19) ===
+  [ambulance_access_changed] Arterial H00 (demo): ambulance access restricted -> accessible
+  [ambulance_access_changed] Local H10 (demo): ambulance access accessible -> restricted
+  [ambulance_access_changed] Local H31 (demo): ambulance access accessible -> restricted
+  [ambulance_access_changed] Arterial V03 (demo): ambulance access restricted -> accessible
+  [ambulance_access_changed] Alley V11 (demo): ambulance access accessible -> blocked
+  [new_hazard] Collector H20 (demo): pothole at 28.8 m (severity 2, active)
+  [new_hazard] Local H31 (demo): open manhole at 50.5 m (severity 3, active)
+  [new_hazard] Alley V11 (demo): obstruction at 40.1 m (severity 2, active)
+  [stars_dropped] Local H10 (demo): stars down: pedestrian 5->3, cyclist 5->1, two wheeler 5->2, car 5->2
+  [stars_dropped] Collector H20 (demo): stars down: pedestrian 5->3, cyclist 5->2, two wheeler 5->2, car 5->3
+  [stars_dropped] Local H31 (demo): stars down: pedestrian 5->2, cyclist 4->1, two wheeler 4->1, car 4->2
+  [stars_dropped] Alley V11 (demo): stars down: car 3->2
+  [possible_new_hazard] Arterial H00 (demo): pothole at 17.2 m (severity 1, unconfirmed)
+  [possible_new_hazard] Local H30 (demo): pothole at 37.4 m (severity 1, unconfirmed)
+  [repaired] Arterial H00 (demo): pothole at 46.1 m repaired
+  [stars_improved] Arterial H00 (demo): stars up: pedestrian 2->5, cyclist 1->5, two wheeler 1->5, car 3->5
+  [stars_improved] Arterial V03 (demo): stars up: pedestrian 3->5, cyclist 1->4, two wheeler 1->4, car 1->4
+
+=== Ambulance access, survey 2 ===
+  H10 restricted: surface too damaged for fast, smooth passage; width is a default for this road class, not measured
+  H31 restricted: surface too damaged for fast, smooth passage; open manhole; width is a default for this road class, not measured
+  V11 blocked: clear width about 1.0 m, below 2.4 m; obstruction reduces usable width
+
+=== Repair list (survey 2) ===
+  #1 [immediate] H31 cyclist 1* priority 78.9 :: open manhole sev3 @ 50.5 m
+  #2 [immediate] H10 cyclist 1* priority 60.7 :: 1 star(s) for cyclists, confirmed by 3 pass(es); surface ver
+  #3 [immediate] V11 two_wheeler 3* priority 55.1 :: obstruction sev2 @ 40.1 m
+  #4 [weekly] V13 two_wheeler 2* priority 75.2 :: pothole sev2 @ 38.3 m
+  #5 [weekly] V23 two_wheeler 2* priority 73.0 :: pothole sev2 @ 39.5 m
+  #6 [weekly] H20 two_wheeler 2* priority 64.5 :: pothole sev2 @ 28.8 m
+  #7 [weekly] V01 two_wheeler 2* priority 54.8 :: pothole sev2 @ 57.6 m
+  #8 [weekly] V12 two_wheeler 2* priority 48.7 :: pothole sev2 @ 26.1 m
+  #9 [weekly] H12 two_wheeler 2* priority 46.3 :: pothole sev2 @ 32.5 m
+  #10 [weekly] V02 two_wheeler 2* priority 45.7 :: pothole sev2 @ 18.4 m
+
+=== Coverage and data quality ===
+  status counts: {'current': 22, 'unsurveyed': 1, 'not_recently_audited': 1}
+  re-audit suggested H00 (score 0.7): 1 unconfirmed hazard(s) need a second look
+  re-audit suggested H02 (score 0.6): 1 unexplained bump(s) in latest pass
+  rejected pass S2wet-H11-1: not dry
+  re-audit suggested H12 (score 0.7): 1 unconfirmed hazard(s) need a second look
+  re-audit suggested H30 (score 0.7): 1 unconfirmed hazard(s) need a second look
+  re-audit suggested H32 (score 1.0): never surveyed
+  rejected pass S2-V02-1: not daylight
+  re-audit suggested V02 (score 0.6): 1 unexplained bump(s) in latest pass; low confidence (0.35)
+  re-audit suggested V10 (score 0.6): 1 unexplained bump(s) in latest pass
+  re-audit suggested V12 (score 0.6): 1 unexplained bump(s) in latest pass
+  re-audit suggested V13 (score 0.6): 1 unexplained bump(s) in latest pass
+  re-audit suggested V22 (score 0.8): last valid pass 53 days ago; low confidence (0.12)
+
+Wrote: segments.geojson, hazards.geojson, repair_list.csv, alerts_immediate.json, ontology.json, snapshot.json -> out/

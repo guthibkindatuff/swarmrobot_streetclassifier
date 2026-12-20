@@ -1,0 +1,115 @@
+{
+  "segment_id": "V11",
+  "name": "Alley V11 (demo)",
+  "road_class": "lane",
+  "length_m": 89.0,
+  "width_m": 3.0,
+  "width_source": "measured",
+  "surface": "paved",
+  "as_of": "2026-12-19T23:00:00+05:30",
+  "status": "current",
+  "last_survey": "2026-12-19T10:19:00+05:30",
+  "days_since_survey": 0.5,
+  "n_valid_passes": 3,
+  "rejected": [],
+  "components": {
+    "roughness_index": 1.71,
+    "roughness_score": 0.412,
+    "pothole_load": 0.0,
+    "crack_cover": 0.01
+  },
+  "ratings": {
+    "pedestrian": {
+      "stars": 5,
+      "damage_index": 13.6,
+      "surface_damage_index": 7.1,
+      "reasons": [
+        "surface rough (roughness 1.7; poor above 3.0)",
+        "obstruction blocking 65% of width"
+      ]
+    },
+    "cyclist": {
+      "stars": 3,
+      "damage_index": 41.5,
+      "surface_damage_index": 31.7,
+      "reasons": [
+        "surface rough (roughness 1.7; poor above 3.0)",
+        "obstruction blocking 65% of width"
+      ]
+    },
+    "two_wheeler": {
+      "stars": 3,
+      "damage_index": 42.6,
+      "surface_damage_index": 29.6,
+      "reasons": [
+        "surface rough (roughness 1.7; poor above 3.0)",
+        "obstruction blocking 65% of width"
+      ]
+    },
+    "car": {
+      "stars": 2,
+      "damage_index": 55.6,
+      "surface_damage_index": 29.6,
+      "reasons": [
+        "surface rough (roughness 1.7; poor above 3.0)",
+        "obstruction blocking 65% of width"
+      ]
+    }
+  },
+  "condition": "Good",
+  "general_stars": 4,
+  "ambulance": {
+    "access": "blocked",
+    "clear_width_m": 1.0,
+    "certainty": "high",
+    "reasons": [
+      "clear width about 1.0 m, below 2.4 m",
+      "obstruction reduces usable width"
+    ]
+  },
+  "hazards": [
+    {
+      "hazard_id": "V11/obstruction/S2-V11-2/40m",
+      "segment_id": "V11",
+      "type": "obstruction",
+      "pos_m": 40.1,
+      "severity": 2,
+      "status": "active",
+      "confidence": 0.94,
+      "n_observations": 2,
+      "accel_corroborated": false,
+      "misses_since_last_seen": 0,
+      "blocked_frac": 0.65,
+      "first_seen": "2026-12-19T09:53:00+05:30",
+      "last_seen": "2026-12-19T10:19:00+05:30",
+      "image_refs": [
+        "crops/S2-V11-1_1.jpg",
+        "crops/S2-V11-2_1.jpg"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "confidence_factors": {
+    "passes": 0.88,
+    "coverage": 0.94,
+    "video_quality": 0.87,
+    "sensor_agreement": 1.0,
+    "accelerometer_present": true,
+    "freshness": 1.0
+  },
+  "alert": {
+    "level": "immediate",
+    "reasons": [
+      "ambulance access blocked"
+    ]
+  },
+  "priority_score": 55.1,
+  "reaudit": {
+    "score": 0.01,
+    "reasons": [],
+    "unconfirmed_hazards": 0,
+    "pending_repair_checks": 0,
+    "unexplained_impacts": 0
+  },
+  "disclaimer": "Surface-condition and hazard rating from robot sensors. Not a certified road-safety or iRAP star rating."
+}

@@ -1,0 +1,20 @@
+{
+  "segment_id": "H00",
+  "length_m": 90.4,
+  "road_class": "arterial",
+  "width_m": 10.0,
+  "width_source": "osm",
+  "surface": "asphalt",
+  "name": "Arterial H00 (demo)",
+  "osm_highway": "primary",
+  "geometry": [
+    [
+      88.3639,
+      22.5726
+    ],
+    [
+      88.36478,
+      22.5726
+    ]
+  ]
+}

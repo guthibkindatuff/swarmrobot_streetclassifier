@@ -1,0 +1,35 @@
+{
+  "traversal_id": "S1-H00-1",
+  "unit_id": "R2",
+  "segment_id": "H00",
+  "start_time": "2026-12-12T10:21:00+05:30",
+  "duration_s": 51.0,
+  "speed_mps": 1.77,
+  "conditions": {
+    "daylight": true,
+    "dry": true
+  },
+  "video": {
+    "frames_analyzed": 255,
+    "coverage_frac": 0.95,
+    "quality": 0.92
+  },
+  "detections": [
+    {
+      "type": "D40",
+      "t": 26.19,
+      "confidence": 0.89,
+      "image_ref": "crops/S1-H00-1_1.jpg",
+      "est_diameter_cm": 52
+    }
+  ],
+  "accel": {
+    "rms": 1.719,
+    "impacts": [
+      {
+        "t": 24.82,
+        "peak": 13.6
+      }
+    ]
+  }
+}

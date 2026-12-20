@@ -1,0 +1,53 @@
+[
+ {
+  "alert_level": "immediate",
+  "segment_id": "H31",
+  "name": "Local H31 (demo)",
+  "road_class": "local",
+  "priority_score": 78.9,
+  "worst_group": "cyclist",
+  "worst_group_stars": 1,
+  "damage_index": 94.2,
+  "hazards": "open manhole sev3 @ 50.5 m",
+  "ambulance_access": "restricted",
+  "confidence": 0.67,
+  "last_survey": "2026-12-19T10:03:00+05:30",
+  "image_ref": "crops/S2-H31-2_1.jpg",
+  "why": "1 star(s) for cyclists, confirmed by 3 pass(es); open manhole",
+  "rank": 1
+ },
+ {
+  "alert_level": "immediate",
+  "segment_id": "H10",
+  "name": "Local H10 (demo)",
+  "road_class": "local",
+  "priority_score": 60.7,
+  "worst_group": "cyclist",
+  "worst_group_stars": 1,
+  "damage_index": 72.5,
+  "hazards": "",
+  "ambulance_access": "restricted",
+  "confidence": 0.68,
+  "last_survey": "2026-12-19T12:06:00+05:30",
+  "image_ref": "",
+  "why": "1 star(s) for cyclists, confirmed by 3 pass(es); surface very rough (roughness 2.7; poor above 3.0); cracking over about 21% of length (weighted)",
+  "rank": 2
+ },
+ {
+  "alert_level": "immediate",
+  "segment_id": "V11",
+  "name": "Alley V11 (demo)",
+  "road_class": "lane",
+  "priority_score": 55.1,
+  "worst_group": "two_wheeler",
+  "worst_group_stars": 3,
+  "damage_index": 42.6,
+  "hazards": "obstruction sev2 @ 40.1 m",
+  "ambulance_access": "blocked",
+  "confidence": 0.72,
+  "last_survey": "2026-12-19T10:19:00+05:30",
+  "image_ref": "crops/S2-V11-1_1.jpg",
+  "why": "ambulance access blocked; surface rough (roughness 1.7; poor above 3.0); obstruction blocking 65% of width",
+  "rank": 3
+ }
+]
