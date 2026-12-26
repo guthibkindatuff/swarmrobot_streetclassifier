@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swarm road audit: live demo</title>
+<meta name="claude:search" content="A live simulation of three road-survey robots steering around a real street segments loaded from GeoJSON by pheromone scent. Each pass feeds a road-condition classifier that gives iRAP-style 1 to 5 star ratings per road-user group, finds potholes and open manholes, checks ambulance access and raises repair alerts. Dark or light dashboard with a map, controls, repair list and segment detail.">
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--line:#d9dee3;--text:#1b2127;--muted:#5d6975;--acc:#d9480f;--road:#cfd6dc;--core:#9aa5af;--chip:#eef1f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1419;--panel:#171d24;--line:#26303b;--text:#e6e9ec;--muted:#8b97a3;--acc:#ff7a59;--road:#2a333d;--core:#555;--chip:#1e262f}}
+:root[data-theme="dark"]{--bg:#0f1419;--panel:#171d24;--line:#26303b;--text:#e6e9ec;--muted:#8b97a3;--acc:#ff7a59;--road:#2a333d;--core:#555;--chip:#1e262f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}h1{font-size:18px;margin:0}header span{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 56px)}
+#mw{padding:10px;min-height:340px}svg{display:block;width:100%;height:100%;max-height:calc(100vh - 80px)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto;max-height:calc(100vh - 56px)}
+@media(max-width:820px){main{grid-template-columns:1fr}aside{max-height:none;border-left:0}svg{max-height:none}}
+.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+button,select{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit}
+button.on{background:var(--acc);border-color:var(--acc);color:#111}
+.k{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}.k div{background:var(--chip);border-radius:8px;padding:6px 8px}.k b{display:block;font-size:17px}.k small{color:var(--muted);font-size:11px}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:3px 3px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:500}
+.c{display:inline-block;min-width:26px;text-align:center;border-radius:4px;padding:0 4px;color:#111;font-weight:600}
+.m{color:var(--muted);font-size:12px}.lg{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.lg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:3px}
+</style></head><body>
+<header><h1>Swarm road audit: live demo</h1><span id="sub"></span></header>
+<main><div id="mw"><svg id="map" viewBox="0 0 900 900"></svg></div>
+<aside>
+<div class="r"><button id="play">▶ Play</button><button id="stp">Step 1 day</button><button id="rst">Reset</button><b id="dl"></b></div>
+<div class="r m">Routing:<span id="pols"></span></div>
+<div class="r m">Map:<span id="lays"></span><select id="grp"></select></div>
+<div class="lg" id="lg"></div>
+<div class="k" id="k"></div>
+<h3>Immediate alerts → municipal corporation</h3><table id="al"></table>
+<h3>Repair list (top 6 by priority)</h3><table id="rl"></table>
+<h3>Selected segment</h3><div id="dt" class="m">Click a road on the map.</div>
+<h3>GeoJSON in / out</h3>
+<div class="r"><input type="file" id="gf" accept=".geojson,.json"><button id="ge">Export ratings</button><button id="gl">Load from box</button><button id="gc">Copy</button><a href="https://geojson.io" target="_blank" rel="noopener">geojson.io ↗</a></div>
+<textarea id="gj" rows="4" style="width:100%;font:11px monospace;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:6px"></textarea>
+<p class="m">Export colours each segment by the selected group’s stars and adds hazard points. Paste it into geojson.io’s editor to see it over a real basemap. Draw your own LineStrings there, paste them here and press Load.</p>
+<h3>How to read this</h3><p class="m">Robots survey 4 segments a day and pause in rain. The segments in your file aren’t joined end to end (97 endpoints, 45 separate pieces), so a robot hops to the nearest segments; dashed connectors are drive-through legs on streets that aren’t in the file. Each pass becomes a traversal record (camera detections plus accelerometer) for the classifier. In <b>Scent</b> view, brighter roads carry more damage scent plus the classifier’s re-audit score, which pulls robots back; scent fades 20% a day. Rings on the map are hazards the classifier has found; <b>Truth</b> shows the real hidden potholes. Crews fix some found potholes over time, and the classifier has to notice from later passes that they are gone. Cracks, debris and footpaths are not simulated.</p>
+<p class="m">This is a JavaScript port of the roadclass logic as described in its README (not the Python source), so thresholds marked ASSUMPTION there are guesses here too. Ratings are iRAP-style, not an iRAP star rating.</p>
+</aside></main>
+<script>
+const GR=['pedestrian','cyclist','two_wheeler','car'],NS='http://www.w3.org/2000/svg';
+const RC={5:'#1a9850',4:'#91cf60',3:'#fee08b',2:'#fc8d59',1:'#d73027'},UC=['#4fc3f7','#ffd54f','#ba68c8'];
+const mk=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let SEG,ADJ,T,PASS,A,S,U,day,wr,rr,K,BLK,KEYS,rain,paths,alerts,pol='pheromone',layer='S',grp='cyclist',sel=null,timer=null;
+const MR={pedestrian:.15,cyclist:1,two_wheeler:1,car:.9},MP={pedestrian:.7,cyclist:.8,two_wheeler:1,car:.4},MIN={pedestrian:45,cyclist:55,two_wheeler:70,car:35},SEVW={1:.3,2:.6,3:.9};
+const STAR=d=>d<15?5:d<30?4:d<50?3:d<70?2:1;
+const interp=(x,p)=>{if(x<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(x<=p[i][0])return p[i-1][1]+(p[i][1]-p[i-1][1])*(x-p[i-1][0])/(p[i][0]-p[i-1][0]);return p[p.length-1][1]};
+const ROUGH=[[.8,.05],[1.6,.25],[2,.45],[2.5,.65],[3,.95],[4,1]];
+const near=(a,b)=>Math.abs(a-b)<5;
+/* ---------- network (any LineString GeoJSON) + simulated robot sensing ---------- */
+const CW={arterial:10,collector:7.5,local:5.5,lane:3.6},DEF={"type":"FeatureCollection","features":[{"type":"Feature","properties":{"segment_id":"SM01","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.399619,22.591481],[88.399619,22.591481]]}},{"type":"Feature","properties":{"segment_id":"SM02","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.399636,22.591522],[88.405165,22.594745],[88.405165,22.594745]]}},{"type":"Feature","properties":{"segment_id":"SM03","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.405097,22.594796],[88.406776,22.592395]]}},{"type":"Feature","properties":{"segment_id":"SM04","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.399619,22.591481],[88.40131,22.589111],[88.40131,22.589111]]}},{"type":"Feature","properties":{"segment_id":"SM05","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.401286,22.589124],[88.406784,22.592416]]}},{"type":"Feature","properties":{"segment_id":"SM06","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.402421,22.593127],[88.402705,22.592647]]}},{"type":"Feature","properties":{"segment_id":"SM07","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.399933,22.591056],[88.405439,22.59422]]}},{"type":"Feature","properties":{"segment_id":"SM08","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.400951,22.58953],[88.406479,22.592731],[88.406479,22.592731]]}},{"type":"Feature","properties":{"segment_id":"SM09","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.402177,22.592384],[88.402995,22.591237]]}},{"type":"Feature","properties":{"segment_id":"SM10","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.40324,22.59299],[88.404011,22.591832]]}},{"type":"Feature","properties":{"segment_id":"SM11","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.40048,22.591365],[88.401515,22.589847]]}},{"type":"Feature","properties":{"segment_id":"SM12","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.405173,22.594083],[88.406219,22.592607]]}},{"type":"Feature","properties":{"segment_id":"SM13","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.404954,22.593967],[88.405978,22.592469]]}},{"type":"Feature","properties":{"segment_id":"SM14","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.400722,22.590962],[88.402458,22.592002]]}},{"type":"Feature","properties":{"segment_id":"SM15","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.40094,22.590611],[88.402734,22.591652]]}},{"type":"Feature","properties":{"segment_id":"SM16","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.401216,22.59024],[88.405748,22.592852]]}},{"type":"Feature","properties":{"segment_id":"SM17","road_class":"arterial"},"geometry":{"type":"LineString","coordinates":[[88.40347,22.592597],[88.405219,22.593584]]}},{"type":"Feature","properties":{"segment_id":"SM18","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.403747,22.592183],[88.405449,22.593213]]}},{"type":"Feature","properties":{"segment_id":"SM19","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.403459,22.591567],[88.405759,22.588254]]}},{"type":"Feature","properties":{"segment_id":"SM20","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.401233,22.589147],[88.402958,22.586636]]}},{"type":"Feature","properties":{"segment_id":"SM21","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.406755,22.592423],[88.40848,22.589912]]}},{"type":"Feature","properties":{"segment_id":"SM22","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.402908,22.586666],[88.40843,22.589928]]}},{"type":"Feature","properties":{"segment_id":"SM23","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.401895,22.588892],[88.404005,22.590092]]}},{"type":"Feature","properties":{"segment_id":"SM24","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.402646,22.590004],[88.403016,22.589531]]}},{"type":"Feature","properties":{"segment_id":"SM25","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.403815,22.590048],[88.4049,22.588496]]}},{"type":"Feature","properties":{"segment_id":"SM26","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.401371,22.588925],[88.40416,22.590543]]}},{"type":"Feature","properties":{"segment_id":"SM27","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.402074,22.589036],[88.403135,22.587461]]}},{"type":"Feature","properties":{"segment_id":"SM28","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.402265,22.589124],[88.403385,22.587616]]}},{"type":"Feature","properties":{"segment_id":"SM29","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.402515,22.589278],[88.403612,22.587748]]}},{"type":"Feature","properties":{"segment_id":"SM30","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.403385,22.589751],[88.404435,22.588221]]}},{"type":"Feature","properties":{"segment_id":"SM31","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.40329,22.591446],[88.405472,22.588166]]}},{"type":"Feature","properties":{"segment_id":"SM32","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.404364,22.589267],[88.405389,22.589828]]}},{"type":"Feature","properties":{"segment_id":"SM33","road_class":"arterial"},"geometry":{"type":"LineString","coordinates":[[88.403052,22.587495],[88.405353,22.588794]]}},{"type":"Feature","properties":{"segment_id":"SM34","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.403171,22.58832],[88.403994,22.58876]]}},{"type":"Feature","properties":{"segment_id":"SM35","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.402528,22.588239],[88.402029,22.58792]]}},{"type":"Feature","properties":{"segment_id":"SM36","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.403941,22.588044],[88.40437,22.587516]]}},{"type":"Feature","properties":{"segment_id":"SM37","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.404581,22.590747],[88.406041,22.591603]]}},{"type":"Feature","properties":{"segment_id":"SM38","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.4055,22.588601],[88.40696,22.589449]]}},{"type":"Feature","properties":{"segment_id":"SM39","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.404879,22.590474],[88.406252,22.588609]]}},{"type":"Feature","properties":{"segment_id":"SM40","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.404538,22.589974],[88.407083,22.591411]]}},{"type":"Feature","properties":{"segment_id":"SM41","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.404879,22.590967],[88.405325,22.590377]]}},{"type":"Feature","properties":{"segment_id":"SM42","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.405133,22.590603],[88.405561,22.590829]]}},{"type":"Feature","properties":{"segment_id":"SM43","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.405518,22.591314],[88.405964,22.590749]]}},{"type":"Feature","properties":{"segment_id":"SM44","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.406418,22.59137],[88.406611,22.591144]]}},{"type":"Feature","properties":{"segment_id":"SM45","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.406383,22.591354],[88.407188,22.591774]]}},{"type":"Feature","properties":{"segment_id":"SM46","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.406816,22.591275],[88.407588,22.590159]]}},{"type":"Feature","properties":{"segment_id":"SM47","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.405809,22.589173],[88.408078,22.590456]]}},{"type":"Feature","properties":{"segment_id":"SM48","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.405634,22.59032],[88.40695,22.591089]]}},{"type":"Feature","properties":{"segment_id":"SM49","road_class":"lane"},"geometry":{"type":"LineString","coordinates":[[88.405641,22.590332],[88.406145,22.589638]]}},{"type":"Feature","properties":{"segment_id":"SM50","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.406588,22.590878],[88.407085,22.590171]]}},{"type":"Feature","properties":{"segment_id":"SM51","road_class":"collector"},"geometry":{"type":"LineString","coordinates":[[88.406145,22.589632],[88.407071,22.590184]]}},{"type":"Feature","properties":{"segment_id":"SM52","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.407675,22.590239],[88.407843,22.589998],[88.407561,22.589824]]}},{"type":"Feature","properties":{"segment_id":"SM53","road_class":"local"},"geometry":{"type":"LineString","coordinates":[[88.407561,22.58983],[88.407675,22.589638]]}}]};
+let FC=null;
+function setFC(fc){const fs=(fc.features||[]).filter(f=>f.geometry&&f.geometry.type=='LineString'&&f.geometry.coordinates.length>=2);
+ if(!fs.length)throw new Error('no LineString features found');
+ const cs=fs.flatMap(f=>f.geometry.coordinates),lo=cs.map(c=>c[0]),la=cs.map(c=>c[1]),lo0=Math.min(...lo),la1=Math.max(...la),ky=110574,kx=111320*Math.cos((la1+Math.min(...la))/2*Math.PI/180);
+ FC={fs,pr:c=>[(c[0]-lo0)*kx,(la1-c[1])*ky],inv:q=>[+(q[0]/kx+lo0).toFixed(6),+(la1-q[1]/ky).toFixed(6)]}}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function pot(id){const Ls=SEG[id].len,r=wr();T[id].pots.push({pos:Ls*(.1+.8*wr()),sev:r<.45?1:r<.8?2:3,born:day,fd:null})}
+function init(){
+ wr=mk(11);rr=mk(5);SEG={};T={};PASS={};S={};A={};day=0;rain=false;paths={};alerts=[];K={rep:0,sd:0,nd:0,ud:0};KEYS=[];sel=null;
+ FC.fs.forEach((f,i)=>{const p=f.properties||{},id=String(p.segment_id||p.id||'S'+(i+1)),pts=f.geometry.coordinates.map(FC.pr),cl=CW[p.road_class]?p.road_class:'local';
+  let len=0;const cum=[0];for(let k=1;k<pts.length;k++){len+=dist(pts[k],pts[k-1]);cum.push(len)}
+  SEG[id]={id,cls:cl,w:CW[cl],pts,cum,pl:len,len:Math.max(len,30),raw:f.geometry.coordinates,name:p.name||id,base:i%11==5?2.2:.6+wr()*1.1};
+  T[id]={pots:[],mh:null,sb:null,block:0};PASS[id]=[];S[id]=0;KEYS.push(id)});
+ const tw=KEYS.reduce((a,id)=>a+SEG[id].len,0);
+ for(let k=0;k<14;k++){let x=wr()*tw,i=0;while(x>SEG[KEYS[i]].len&&i<KEYS.length-1)x-=SEG[KEYS[i++]].len;pot(KEYS[i])}
+ const cx=KEYS.reduce((a,id)=>a+SEG[id].pts[0][0],0)/KEYS.length,cy=KEYS.reduce((a,id)=>a+SEG[id].pts[0][1],0)/KEYS.length;
+ BLK=KEYS.filter(id=>SEG[id].cls=='lane'&&SEG[id].len>50).sort((a,b)=>dist(SEG[a].pts[0],[cx,cy])-dist(SEG[b].pts[0],[cx,cy]))[0]||KEYS[0];
+ const big=KEYS.filter(id=>SEG[id].len>80&&id!=BLK),mh=big[1]||KEYS[0],sb=big[4]||big[big.length-1]||KEYS[0];
+ T[mh].mh=SEG[mh].len*.5;T[sb].sb=SEG[sb].len*.6;
+ U=[0,1,2].map(k=>({id:'U'+(k+1),p:SEG[KEYS[Math.floor(k*KEYS.length/3)]].pts[0]}));
+ for(const id of KEYS)A[id]=assess(id);
+}
+function sense(sg,u,dl){
+ const t=T[sg],Ls=SEG[sg].len,q=.6+wr()*.38,cov=wr()<.06?.4:.75+wr()*.25,sp=1.2+wr()*.6;
+ const p={day,sg,u,q,cov,sp,dl,ok:dl&&q>=.4&&cov>=.5,det:[],imp:[]};let rr0=SEG[sg].base;
+ for(const h of t.pots){rr0+=.12*h.sev;
+  if(wr()<.75*q){p.det.push({t:'pothole',pos:h.pos+(wr()-.5)*6,c:.6+wr()*.37,sev:h.sev});if(p.ok&&h.fd==null){h.fd=day;K.sd+=day-h.born;K.nd++}}
+  if(h.sev>1&&wr()<.8)p.imp.push(h.pos+(wr()-.5)*4)}
+ if(t.mh!=null&&wr()<.7)p.det.push({t:'open_manhole',pos:t.mh+(wr()-.5)*3,c:.75+wr()*.2});
+ if(t.sb!=null){if(wr()<.9)p.det.push({t:'speed_breaker',pos:t.sb,c:.9});p.imp.push(t.sb)}
+ if(t.block>0)p.det.push({t:'obstruction',pos:Ls/2,c:.9,bf:t.block});
+ if(wr()<.04)p.det.push({t:'pothole',pos:wr()*Ls,c:.5+wr()*.25,sev:1+(wr()*2|0)});
+ if(wr()<.03)p.imp.push(wr()*Ls);
+ p.rms=rr0*(sp/1.5)*(.9+.2*wr());return p}
+function step(){
+ day++;rain=wr()<.2;
+ for(const id in T)T[id].pots=T[id].pots.filter(h=>{if(h.fd!=null&&wr()<(h.sev>1?.1:.03)){K.rep++;return false}return true});
+ if(wr()<.3)pot(KEYS[wr()*KEYS.length|0]);
+ T[BLK].block=day>=8&&day<30?.55:0;
+ for(const id in T)for(const h of T[id].pots)if(h.sev>1&&h.fd==null)K.ud++;
+ for(const id in S)S[id]*=.8;
+ paths={};const used=new Set(),hit=[];
+ if(!rain)for(const u of U){let p=u.p;const tr=[p];
+  for(let k=0;k<4;k++){
+   const cand=KEYS.filter(id=>!used.has(id)).map(id=>{const s=SEG[id],da=dist(p,s.pts[0]),db=dist(p,s.pts[s.pts.length-1]);return{id,d:Math.min(da,db),rev:db<da}}).sort((x,y)=>x.d-y.d).slice(0,6);
+   if(!cand.length)break;let best,bs=-1e9;
+   for(const c of cand){const a=A[c.id];let sc=pol=='pheromone'?S[c.id]+a.re.s-c.d/2500:pol=='staleness'?(a.days==null?99:a.days)-c.d/150:0;
+    sc+=rr()*.3;if(sc>bs){bs=sc;best=c}}
+   const s=SEG[best.id],q=best.rev?s.pts.slice().reverse():s.pts;tr.push(...q);p=q[q.length-1];
+   PASS[best.id].push(sense(best.id,u.id,rr()>.08));used.add(best.id);hit.push(best.id)}
+  u.p=p;paths[u.id]=tr}
+ for(const id of KEYS)A[id]=assess(id);
+ for(const id of hit)S[id]+=(A[id].ratings?A[id].ratings.cyclist.d:0)/100;
+ alerts=KEYS.map(id=>A[id]).filter(a=>a.alert!='none').sort((x,y)=>(y.alert=='immediate')-(x.alert=='immediate')||y.pri-x.pri);
+}
+/* ---------- classifier (port of the README logic) ---------- */
+function assess(id){
+ const m=SEG[id],all=PASS[id],ok=all.filter(p=>p.ok),base={id,rej:all.length-ok.length,n:ok.length};
+ if(!ok.length)return{...base,status:'unsurveyed',days:null,ratings:null,hz:[],amb:{s:'unknown',clear:m.w},conf:0,alert:'none',pri:0,why:[],re:{s:1,why:['never surveyed']},minV:null};
+ const hz=[],ue=[];
+ for(const p of ok){const seen=new Set();
+  for(const d of p.det){if(d.t=='obstruction'||d.t=='speed_breaker')continue;
+   let h=hz.find(h=>h.t==d.t&&near(h.pos,d.pos));
+   if(!h)hz.push(h={t:d.t,pos:d.pos,sev:d.sev||3,c:d.c,n:0,bump:false,miss:0,first:p.day});
+   h.n++;h.c=Math.max(h.c,d.c);h.miss=0;seen.add(h);if(p.imp.some(x=>near(x,d.pos)))h.bump=true}
+  for(const x of p.imp)if(!p.det.some(d=>near(d.pos,x))&&!hz.some(h=>near(h.pos,x)))ue.push(p.day);
+  if(p.cov>=.8&&p.q>=.6)for(const h of hz){if(seen.has(h))continue;const b=p.imp.some(x=>near(x,h.pos));
+   if(h.t=='pothole'&&b)continue;h.miss+=(h.bump&&!b)?2:1}}
+ for(const h of hz){const mh=h.t=='open_manhole',lim=mh?[2,3]:[1,2];
+  h.st=h.miss>=lim[1]?'resolved':h.miss>=lim[0]?'likely_repaired':(h.n>=2||h.c>=(mh?.7:.85)||h.bump)?'active':'unconfirmed'}
+ const nd=Math.max(...ok.map(p=>p.day)),days=day-nd,W=ok.map(p=>Math.pow(.5,(nd-p.day)/3)*p.q*p.cov),sw=W.reduce((a,b)=>a+b,0);
+ const rn=ok.reduce((a,p,i)=>a+W[i]*p.rms*(1.5/p.sp),0)/sw,rough=interp(rn,ROUGH);
+ const pots=hz.filter(h=>h.t=='pothole'),wt=h=>h.st=='active'?1:h.st=='likely_repaired'?.5:0;
+ const load=1-pots.reduce((a,h)=>a*(1-SEVW[h.sev]*wt(h)),1),mhA=hz.some(h=>h.t=='open_manhole'&&h.st=='active'),sev3=pots.some(h=>h.sev==3&&h.st=='active');
+ const ratings={};
+ for(const g of GR){let d=100*(1-(1-MR[g]*rough)*(1-MP[g]*load));if(sev3)d=Math.max(d,MIN[g]);if(mhA)d+=35;d=Math.min(100,d);
+  const why=[];if(rough>.3)why.push('rough surface (rms '+rn.toFixed(1)+')');
+  const np=pots.filter(h=>wt(h)>0).length;if(np)why.push(np+' pothole'+(np>1?'s':'')+(sev3?', one severe':''));if(mhA)why.push('open manhole');
+  ratings[g]={d:Math.round(d),stars:STAR(d),why}}
+ const last=ok[ok.length-1],ob=last.det.find(d=>d.t=='obstruction'),clear=m.w*(1-(ob?ob.bf:0));
+ const amb={clear:+clear.toFixed(1),s:clear<2.4?'blocked':(clear<3||ratings.car.stars<=2||mhA)?'restricted':'accessible',why:ob?'obstruction covers '+Math.round(ob.bf*100)+'% of width':''};
+ const avg=k=>ok.reduce((a,p)=>a+p[k],0)/ok.length,conf=(1-Math.pow(.5,ok.length))*avg('cov')*avg('q')*Math.pow(.5,days/14);
+ const status=days>30?'not_recently_audited':'current',minV=Math.min(ratings.pedestrian.stars,ratings.cyclist.stars,ratings.two_wheeler.stars),minAll=Math.min(minV,ratings.car.stars);
+ const act=hz.some(h=>h.st=='active'),imm=status=='current'&&((minV==1&&(ok.length>=2||mhA))||amb.s=='blocked');
+ const alert=imm?'immediate':(status=='current'&&(minAll<=3||act))?'weekly':'none',why=[];
+ if(minV==1)why.push('1★ for a vulnerable group');if(amb.s=='blocked')why.push('ambulance blocked ('+amb.clear+' m clear)');if(alert=='weekly'&&!why.length)why.push(minAll<=3?minAll+'★ surface':'active hazard');
+ const re=[[hz.some(h=>h.st=='unconfirmed'&&(h.sev==3||h.t=='open_manhole')),.9,'unconfirmed critical hazard'],[status!='current',.8,'stale'],[hz.some(h=>h.st=='likely_repaired'),.75,'repair awaiting check'],[hz.some(h=>h.st=='unconfirmed'),.7,'unconfirmed hazard'],[ue.filter(d=>nd-d<=7).length>0,.6,'unexplained bump'],[conf<.5,.5,'low confidence']].filter(x=>x[0]).sort((a,b)=>b[1]-a[1])[0];
+ return{...base,status,days,ratings,hz,amb,conf,alert,why,minV,pri:Math.max(ratings.cyclist.d,ratings.two_wheeler.d)/100*(.5+.5*conf),re:re?{s:re[1],why:[re[2]]}:{s:Math.min(.4,.03*days),why:['age']}}}
+/* ---------- UI ---------- */
+const svg=document.getElementById('map'),E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const $=id=>document.getElementById(id),heat=v=>{const t=Math.min(1,v/3);return t<.03?'var(--core)':`hsl(${50-50*t},95%,${35+25*t}%)`};
+const at=(id,pos)=>{const s=SEG[id],d=pos/s.len*s.pl,i=s.cum.findIndex(c=>c>=d);if(i<=0)return s.pts[0];const t=(d-s.cum[i-1])/((s.cum[i]-s.cum[i-1])||1),p=s.pts[i-1],q=s.pts[i];return[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]};
+const chip=s=>s?`<span class="c" style="background:${RC[s]}">${s}★</span>`:'<span class="c" style="background:var(--core)">–</span>';
+let core={},outer={},gM,gP,gU;
+function build(){svg.innerHTML='';core={};outer={};
+ const xs=KEYS.flatMap(id=>SEG[id].pts.map(p=>p[0])),ys=KEYS.flatMap(id=>SEG[id].pts.map(p=>p[1])),pd=50,x0=Math.min(...xs)-pd,y0=Math.min(...ys)-pd;
+ svg.setAttribute('viewBox',`${x0} ${y0} ${Math.max(...xs)-x0+pd} ${Math.max(...ys)-y0+pd}`);
+ $('sub').textContent=`3 robots · ${KEYS.length} road segments from GeoJSON · pheromone routing → roadclass-style classifier · all sensor data simulated`;
+ for(const id of KEYS){const a0={points:SEG[id].pts.map(q=>q.join(',')).join(' '),fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
+  outer[id]=E('polyline',{...a0,'stroke-width':20},svg);core[id]=E('polyline',{...a0,'stroke-width':10},svg);core[id].style.cursor='pointer';
+  core[id].onclick=()=>{sel=id;draw()}}
+ gM=E('g',{});gP=E('g',{});gU=E('g',{})}
+function draw(){
+ $('dl').textContent='Day '+day+(rain?' · rain, robots paused':'');
+ for(const id of KEYS){const a=A[id],r=a.ratings&&a.ratings[grp];
+  core[id].style.stroke=layer=='S'?heat(S[id]+(a.re.s>=.7?.4:0)):layer=='rating'?(r&&a.status=='current'?RC[r.stars]:'var(--core)'):'var(--core)';
+  outer[id].style.stroke=id==sel?'var(--acc)':'var(--road)'}
+ gM.innerHTML='';gP.innerHTML='';gU.innerHTML='';
+ if(layer=='truth')for(const id of KEYS)for(const h of T[id].pots){const[x,y]=at(id,h.pos);E('circle',{cx:x,cy:y,r:5+3*h.sev,fill:RC[4-h.sev],stroke:'#111','stroke-width':2},gM)}
+ else for(const id of KEYS)for(const h of A[id].hz){if(h.st=='resolved')continue;const[x,y]=at(id,h.pos),c=E('circle',{cx:x,cy:y,r:h.t=='pothole'?5+2*h.sev:9,fill:h.t=='pothole'?'none':'#7e57c2',stroke:h.st=='unconfirmed'?'#999':'var(--text)','stroke-width':3},gM);if(h.st!='active')c.setAttribute('stroke-dasharray','3 3')}
+ const unit=(l,i,t)=>{E('circle',{cx:l[0],cy:l[1],r:14,fill:UC[i],stroke:'#111','stroke-width':3},gU);E('text',{x:l[0],y:l[1]+5,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'#111'},gU).textContent=t};
+ Object.entries(paths).forEach(([u,pts],i)=>{if(pts.length<2)return;E('polyline',{points:pts.map(q=>q.join(',')).join(' '),stroke:UC[i],'stroke-width':4,fill:'none','stroke-dasharray':'14 8'},gP);unit(pts[pts.length-1],i,u)});
+ if(!Object.keys(paths).length)U.forEach((u,i)=>unit(u.p,i,u.id));
+ const all=KEYS.map(id=>A[id]),hzs=all.flatMap(a=>a.hz),tp=KEYS.reduce((a,id)=>a+T[id].pots.length,0);
+ $('k').innerHTML=[['Potholes (truth)',tp],['Active / unconfirmed hazards',hzs.filter(h=>h.st=='active'||h.st=='likely_repaired').length+' / '+hzs.filter(h=>h.st=='unconfirmed').length],['Repaired so far',K.rep],['Mean days to detect',K.nd?(K.sd/K.nd).toFixed(1):'–'],['Undetected pothole-days',K.ud],['Segments never surveyed',all.filter(a=>a.status=='unsurveyed').length]].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('');
+ const im=alerts.filter(a=>a.alert=='immediate');
+ $('al').innerHTML='<tr><th>Segment</th><th>Stars</th><th>Why</th></tr>'+(im.length?im.map(a=>`<tr><td>${a.id} ${SEG[a.id].cls}</td><td>${chip(a.minV)}</td><td>${a.why.join('; ')}</td></tr>`).join(''):`<tr><td colspan=3 class="m">None right now (${alerts.length} on the weekly list)</td></tr>`);
+ $('rl').innerHTML='<tr><th>Segment</th><th>Level</th><th>Hazards</th></tr>'+alerts.slice(0,6).map(a=>`<tr><td>${a.id}</td><td>${a.alert}</td><td>${a.hz.filter(h=>h.st=='active'||h.st=='likely_repaired').map(h=>h.t=='pothole'?'pothole s'+h.sev:h.t.replace('_',' ')).join(', ')||'surface'}</td></tr>`).join('');
+ detail()}
+function detail(){if(!sel){$('dt').textContent='Click a road on the map.';return}const a=A[sel],m=SEG[sel];
+ $('dt').innerHTML=`<b>${sel}</b> · ${m.cls} · ${Math.round(m.pl)} m long · ${m.w} m wide (class default) · ${a.status.replace(/_/g,' ')}${a.days!=null?' ('+a.days+' d ago)':''}`+
+ (a.ratings?`<table>${GR.map(g=>`<tr><td>${g.replace('_',' ')}</td><td>${chip(a.ratings[g].stars)}</td><td>${a.ratings[g].d}/100</td><td>${a.ratings[g].why.join('; ')||'good'}</td></tr>`).join('')}</table>`:'<br>No accepted pass yet.')+
+ `<br>Ambulance: <b>${a.amb.s}</b> (clear ${a.amb.clear} m)${a.amb.why?', '+a.amb.why:''}<br>Confidence ${a.conf.toFixed(2)} · passes ${a.n} accepted, ${a.rej} rejected<br>Alert: <b>${a.alert}</b> · re-audit ${a.re.s.toFixed(2)} (${a.re.why[0]})`+
+ (a.hz.length?'<table><tr><th>Hazard</th><th>At</th><th>Status</th><th>Seen</th></tr>'+a.hz.map(h=>`<tr><td>${h.t.replace('_',' ')}${h.t=='pothole'?' s'+h.sev:''}</td><td>${Math.round(h.pos)} m</td><td>${h.st.replace('_',' ')}</td><td>${h.n}×${h.bump?', bump':''}</td></tr>`).join('')+'</table>':'')}
+function lg(){$('lg').innerHTML=layer=='S'?[0,.75,1.5,2.25,3].map(v=>`<span><i style="background:${heat(v)}"></i>${v}</span>`).join('')+'<span>scent</span>':layer=='rating'?[5,4,3,2,1].map(r=>`<span><i style="background:${RC[r]}"></i>${r}★</span>`).join('')+'<span><i style="background:var(--core)"></i>none/stale</span>':'<span>circle size = severity</span>'}
+function btns(id,items,cur,fn){$(id).innerHTML=items.map(([k,l])=>`<button data-k="${k}" class="${k==cur?'on':''}">${l}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.k))}
+function ui(){btns('pols',[['pheromone','Pheromone'],['staleness','Staleness'],['random','Random']],pol,k=>{pol=k;stop();init();ui();draw()});
+ btns('lays',[['S','Scent'],['rating','Rating'],['truth','Truth']],layer,k=>{layer=k;ui();lg();draw()});lg()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+$('grp').innerHTML=GR.map(g=>`<option value="${g}"${g==grp?' selected':''}>${g.replace('_',' ')}</option>`).join('');$('grp').onchange=e=>{grp=e.target.value;draw()};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='❚❚ Pause';timer=setInterval(()=>{step();draw()},700)};
+$('stp').onclick=()=>{step();draw()};$('rst').onclick=()=>{stop();init();draw()};
+function exportGeo(){const fs=KEYS.map(id=>{const a=A[id],s=SEG[id],r=a.ratings&&a.ratings[grp],pr={segment_id:id,road_class:s.cls,status:a.status,alert_level:a.alert,ambulance_access:a.amb.s,confidence:+a.conf.toFixed(2),stroke:r&&a.status=='current'?RC[r.stars]:'#888888','stroke-width':5};
+  GR.forEach(g=>{pr['stars_'+g]=a.ratings?a.ratings[g].stars:null});return{type:'Feature',properties:pr,geometry:{type:'LineString',coordinates:s.raw}}});
+ const hz=KEYS.flatMap(id=>A[id].hz.filter(h=>h.st!='resolved').map(h=>({type:'Feature',properties:{segment_id:id,hazard:h.t,severity:h.sev,status:h.st,'marker-color':h.st=='active'?'#d73027':'#888888','marker-size':'small'},geometry:{type:'Point',coordinates:FC.inv(at(id,h.pos))}})));
+ return JSON.stringify({type:'FeatureCollection',features:[...fs,...hz]})}
+function loadGeo(t){try{const g=JSON.parse(t);setFC(g.type=='Feature'?{features:[g]}:g);stop();init();build();draw()}catch(e){$('gj').value='Could not load: '+e.message}}
+$('ge').onclick=()=>{$('gj').value=exportGeo()};$('gl').onclick=()=>loadGeo($('gj').value);
+$('gf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(loadGeo)};
+$('gc').onclick=()=>{const t=$('gj');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){document.execCommand('copy')}};
+setFC(DEF);init();build();ui();draw();
+</script></body></html>
